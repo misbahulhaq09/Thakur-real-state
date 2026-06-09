@@ -1,0 +1,10 @@
+{
+  "name": "Best Property Deals",
+  "description": "Premium real estate registry and property consultant dashboard in Raipur, Chhattisgarh by Thakur Rupendra Singh.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
