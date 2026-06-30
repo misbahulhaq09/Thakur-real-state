@@ -6,14 +6,15 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, Phone, MessageSquare, Shield, Lock, LogOut } from 'lucide-react';
-import { BUSINESS_INFO } from '../data';
+import { WebsiteConfig } from '../defaultConfig';
 
 interface NavbarProps {
   onAdminToggle: () => void;
   isAdminMode: boolean;
+  config: WebsiteConfig;
 }
 
-export default function Navbar({ onAdminToggle, isAdminMode }: NavbarProps) {
+export default function Navbar({ onAdminToggle, isAdminMode, config }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -73,15 +74,24 @@ export default function Navbar({ onAdminToggle, isAdminMode }: NavbarProps) {
             }}
             className="flex items-center space-x-2 group shrink-0"
           >
-            <div className="relative p-1.5 rounded-lg bg-gradient-to-b from-[#D4AF37]/20 to-transparent border border-[#D4AF37]/30 group-hover:border-[#D4AF37] transition-all">
-              <span className="text-xl">🏠</span>
+            <div className="relative p-1.5 rounded-xl bg-gradient-to-b from-[#D4AF37]/20 to-transparent border border-[#D4AF37]/30 group-hover:border-[#D4AF37] transition-all">
+              {config.logoUrl ? (
+                <img 
+                  src={config.logoUrl} 
+                  alt="Company Logo" 
+                  referrerPolicy="no-referrer"
+                  className="w-7 h-7 object-contain rounded-md" 
+                />
+              ) : (
+                <span className="text-xl">{config.logoIcon || '🏠'}</span>
+              )}
             </div>
             <div className="flex flex-col">
-              <span className="text-lg sm:text-lg font-bold tracking-wider text-white font-sans group-hover:text-[#D4AF37] transition-colors leading-tight">
-                BEST PROPERTY DEALS
+              <span className="text-base sm:text-lg font-bold tracking-wider text-white font-sans group-hover:text-[#D4AF37] transition-colors leading-tight">
+                {config.logoText}
               </span>
               <span className="text-[9px] font-mono tracking-[0.25em] text-[#D4AF37] leading-none uppercase">
-                Property Consultancy • Raipur
+                Property Consultancy • {config.operatingArea || 'Raipur'}
               </span>
             </div>
           </a>
@@ -120,7 +130,7 @@ export default function Navbar({ onAdminToggle, isAdminMode }: NavbarProps) {
 
             {/* Phone Call */}
             <a
-              href={`tel:${BUSINESS_INFO.phoneRaw}`}
+              href={`tel:${config.phoneRaw}`}
               className="px-3.5 py-2 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-all flex items-center space-x-1.5"
             >
               <Phone className="w-3.5 h-3.5 text-[#D4AF37]" />
@@ -129,7 +139,7 @@ export default function Navbar({ onAdminToggle, isAdminMode }: NavbarProps) {
 
             {/* WhatsApp Contact */}
             <a
-              href={BUSINESS_INFO.whatsappUrl}
+              href={`https://wa.me/${config.phoneRaw.replace(/\D/g, '')}?text=${encodeURIComponent(config.whatsappText)}`}
               target="_blank"
               rel="noreferrer"
               className="px-4 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-[#D4AF37] hover:from-[#D4AF37] hover:to-amber-400 text-xs font-bold text-[#0B1F3A] hover:scale-[1.03] transition-all shadow-md shadow-[#D4AF37]/10 flex items-center space-x-1.5"
@@ -191,14 +201,14 @@ export default function Navbar({ onAdminToggle, isAdminMode }: NavbarProps) {
 
               <div className="border-t border-white/5 pt-4 mt-2 grid grid-cols-2 gap-3">
                 <a
-                  href={`tel:${BUSINESS_INFO.phoneRaw}`}
+                  href={`tel:${config.phoneRaw}`}
                   className="flex items-center justify-center space-x-2 p-3 text-xs font-semibold rounded-lg bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#D4AF37]" />
                   <span>Call Now</span>
                 </a>
                 <a
-                  href={BUSINESS_INFO.whatsappUrl}
+                  href={`https://wa.me/${config.phoneRaw.replace(/\D/g, '')}?text=${encodeURIComponent(config.whatsappText)}`}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center justify-center space-x-2 p-3 text-xs font-bold rounded-lg bg-gradient-to-r from-amber-500 to-[#D4AF37] text-[#0B1F3A] shadow-md transition-colors"

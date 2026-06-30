@@ -10,9 +10,13 @@ import {
   Sparkles, CheckCircle, Scale, MessageSquare, Landmark, Layers 
 } from 'lucide-react';
 import { PropertyType, BuyLead, SellLead, ContactLead } from '../types';
-import { BUSINESS_INFO } from '../data';
+import { WebsiteConfig } from '../defaultConfig';
 
-export default function ContactSection() {
+interface ContactSectionProps {
+  config: WebsiteConfig;
+}
+
+export default function ContactSection({ config }: ContactSectionProps) {
   const [activeTab, setActiveTab] = useState<'buy' | 'sell' | 'general'>('buy');
   const [showSuccess, setShowSuccess] = useState(false);
   const [successMessage, setSuccessMessage] = useState('');
@@ -68,10 +72,10 @@ export default function ContactSection() {
       status: 'new'
     };
 
-    const existing = localStorage.getItem('best_property_deals_buy_leads');
+    const existing = localStorage.getItem('simnani_estates_buy_leads');
     const list = existing ? JSON.parse(existing) : [];
     list.unshift(newLead);
-    localStorage.setItem('best_property_deals_buy_leads', JSON.stringify(list));
+    localStorage.setItem('simnani_estates_buy_leads', JSON.stringify(list));
 
     // Clear state
     setBuyName('');
@@ -79,7 +83,7 @@ export default function ContactSection() {
     setBuyLocation('');
     setBuyMessage('');
 
-    triggerSuccess(`Thank you ${newLead.fullName}! Thakur Rupendra Singh has received your buying interest and will call you back within 1 hour with matching deals.`);
+    triggerSuccess(`Thank you ${newLead.fullName}! ${config.consultantName || 'Our consultant'} has received your buying interest and will call you back within 1 hour with matching deals.`);
   };
 
   const handleSellSubmit = (e: React.FormEvent) => {
@@ -104,10 +108,10 @@ export default function ContactSection() {
       status: 'new'
     };
 
-    const existing = localStorage.getItem('best_property_deals_sell_leads');
+    const existing = localStorage.getItem('simnani_estates_sell_leads');
     const list = existing ? JSON.parse(existing) : [];
     list.unshift(newLead);
-    localStorage.setItem('best_property_deals_sell_leads', JSON.stringify(list));
+    localStorage.setItem('simnani_estates_sell_leads', JSON.stringify(list));
 
     // Clear state
     setSellName('');
@@ -119,7 +123,7 @@ export default function ContactSection() {
     setSellPrice('');
     setSellMessage('');
 
-    triggerSuccess(`Grand! Your property registration was registered successfully. Thakur Rupendra Singh will personally contact you regarding marketing options.`);
+    triggerSuccess(`Grand! Your property registration was registered successfully. ${config.consultantName || 'Our consultant'} will personally contact you regarding marketing options.`);
   };
 
   const handleGeneralSubmit = (e: React.FormEvent) => {
@@ -138,17 +142,17 @@ export default function ContactSection() {
       status: 'new'
     };
 
-    const existing = localStorage.getItem('best_property_deals_contact_leads');
+    const existing = localStorage.getItem('simnani_estates_contact_leads');
     const list = existing ? JSON.parse(existing) : [];
     list.unshift(newLead);
-    localStorage.setItem('best_property_deals_contact_leads', JSON.stringify(list));
+    localStorage.setItem('simnani_estates_contact_leads', JSON.stringify(list));
 
     // Clear state
     setContactName('');
     setContactPhone('');
     setContactMessage('');
 
-    triggerSuccess(`Perfect! Your consultation query is sent securely to Thakur Rupendra Singh. We look forward to talking to you.`);
+    triggerSuccess(`Perfect! Your consultation query is sent securely to ${config.consultantName || 'our consultant'}. We look forward to talking to you.`);
   };
 
   return (
@@ -177,7 +181,7 @@ export default function ContactSection() {
               </p>
               <div className="border-t border-white/10 pt-5 mt-2 flex flex-col gap-3">
                 <a
-                  href={`tel:${BUSINESS_INFO.phoneRaw}`}
+                  href={`tel:${config?.phoneRaw || '+917869829723'}`}
                   className="w-full py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-slate-300 hover:text-[#D4AF37] hover:border-[#D4AF37]/50 transition-colors uppercase tracking-wider"
                 >
                   Or Call Directly Now
@@ -404,7 +408,7 @@ export default function ContactSection() {
                       <input
                         type="text"
                         required
-                        placeholder="e.g. Thakur Rupendra Singh"
+                        placeholder="e.g. Imran Ali"
                         value={sellName}
                         onChange={(e) => setSellName(e.target.value)}
                         className="w-full px-4 py-3 bg-[#0B1F3A] border border-white/10 rounded-xl text-white placeholder-gray-500 text-sm focus:outline-none focus:border-[#D4AF37] transition-colors"
@@ -418,7 +422,7 @@ export default function ContactSection() {
                       <input
                         type="tel"
                         required
-                        placeholder="e.g. +91 75999 99317"
+                        placeholder="e.g. +91 78698 29723"
                         value={sellPhone}
                         onChange={(e) => setSellPhone(e.target.value)}
                         className="w-full px-4 py-3 bg-[#0B1F3A] border border-white/10 rounded-xl text-white placeholder-gray-500 text-sm focus:outline-none focus:border-[#D4AF37] transition-colors"

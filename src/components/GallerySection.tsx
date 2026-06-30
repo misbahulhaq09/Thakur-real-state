@@ -6,29 +6,35 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Maximize2, X, ChevronLeft, ChevronRight, Eye } from 'lucide-react';
-import { GALLERY_ITEMS } from '../data';
+import { WebsiteConfig } from '../defaultConfig';
 
-export default function GallerySection() {
+interface GallerySectionProps {
+  config: WebsiteConfig;
+}
+
+export default function GallerySection({ config }: GallerySectionProps) {
   const [filter, setFilter] = useState<string>('All');
   const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null);
 
   const categories = ['All', 'Residential', 'Commercial', 'Agricultural', 'Industrial', 'Office Visits', 'Site Visits'];
 
+  const items = config.galleryItems || [];
+
   const filteredItems = filter === 'All' 
-    ? GALLERY_ITEMS 
-    : GALLERY_ITEMS.filter(item => item.category === filter);
+    ? items 
+    : items.filter(item => item.category === filter);
 
   const handlePrev = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (activeImageIndex === null) return;
-    const prevIndex = activeImageIndex === 0 ? GALLERY_ITEMS.length - 1 : activeImageIndex - 1;
+    const prevIndex = activeImageIndex === 0 ? items.length - 1 : activeImageIndex - 1;
     setActiveImageIndex(prevIndex);
   };
 
   const handleNext = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (activeImageIndex === null) return;
-    const nextIndex = activeImageIndex === GALLERY_ITEMS.length - 1 ? 0 : activeImageIndex + 1;
+    const nextIndex = activeImageIndex === items.length - 1 ? 0 : activeImageIndex + 1;
     setActiveImageIndex(nextIndex);
   };
 
@@ -77,8 +83,8 @@ export default function GallerySection() {
         >
           <AnimatePresence mode="popLayout">
             {filteredItems.map((item) => {
-              // Get actual index in GALLERY_ITEMS to map prev/next correctly
-              const actualIndex = GALLERY_ITEMS.findIndex(g => g.id === item.id);
+              // Get actual index in items to map prev/next correctly
+              const actualIndex = items.findIndex(g => g.id === item.id);
               
               return (
                 <motion.div
@@ -154,18 +160,18 @@ export default function GallerySection() {
               className="max-w-4xl max-h-[80vh] flex flex-col items-center relative rounded-2xl overflow-hidden border border-white/10 bg-[#0B1F3A]/90 p-2 sm:p-4 shadow-2xl"
             >
               <img
-                src={GALLERY_ITEMS[activeImageIndex].image}
-                alt={GALLERY_ITEMS[activeImageIndex].title}
+                src={items[activeImageIndex].image}
+                alt={items[activeImageIndex].title}
                 referrerPolicy="no-referrer"
                 className="max-w-full max-h-[70vh] object-contain rounded-xl"
               />
               
               <div className="mt-4 text-center">
                 <span className="text-[9px] font-mono tracking-widest text-[#D4AF37] uppercase">
-                  {GALLERY_ITEMS[activeImageIndex].category}
+                  {items[activeImageIndex].category}
                 </span>
                 <h3 className="text-white font-bold text-base sm:text-lg mt-0.5">
-                  {GALLERY_ITEMS[activeImageIndex].title}
+                  {items[activeImageIndex].title}
                 </h3>
               </div>
             </motion.div>
@@ -187,7 +193,7 @@ export default function GallerySection() {
                 ◀ Prev
               </button>
               <span className="text-slate-400 font-mono text-xs">
-                {activeImageIndex + 1} / {GALLERY_ITEMS.length}
+                {activeImageIndex + 1} / {items.length}
               </span>
               <button
                 onClick={handleNext}

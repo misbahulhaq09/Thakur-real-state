@@ -18,8 +18,8 @@ interface PropertyCardProps {
 export default function PropertyCard({ property, onInquireClick }: PropertyCardProps) {
   // Build direct WhatsApp prefilled text for this specific property
   const makeWhatsAppUrlForProperty = (prop: Property) => {
-    const text = `Hello Best Property Deals, I am interested in your property listing: "${prop.name}" in ${prop.location}. Please share pricing details and arrange a site-visit.`;
-    return `https://wa.me/917599999317?text=${encodeURIComponent(text)}`;
+    const text = `Hello Simnani Estates, I am interested in your property listing: "${prop.name}" in ${prop.location}. Please share pricing details and arrange a site-visit.`;
+    return `https://wa.me/917869829723?text=${encodeURIComponent(text)}`;
   };
 
   return (

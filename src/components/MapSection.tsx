@@ -4,15 +4,18 @@
  */
 
 import { MapPin, Navigation, Compass, ExternalLink } from 'lucide-react';
-import { BUSINESS_INFO } from '../data';
+import { WebsiteConfig } from '../defaultConfig';
 
-export default function MapSection() {
-  const mapAddressQuery = encodeURIComponent('Kamal Vihar Sector 5 Canal Road Raipur Chhattisgarh 492001');
+interface MapSectionProps {
+  config: WebsiteConfig;
+}
+
+export default function MapSection({ config }: MapSectionProps) {
+  const mapAddressQuery = encodeURIComponent(config.mapAddressQuery || 'Kamal Vihar Raipur');
   const googleMapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${mapAddressQuery}`;
   const googleMapsDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapAddressQuery}`;
 
-  // Iframe search query source representation for secure embed (points to Kamal Vihar area)
-  const mapEmbedIframeSrc = `https://maps.google.com/maps?q=Kamal%20Vihar%20Sector%205%20Canal%20Road%20Raipur%20Chhattisgarh&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+  const mapEmbedIframeSrc = config.mapEmbedSrc || `https://maps.google.com/maps?q=Kamal%20Vihar%20Raipur&t=&z=14&ie=UTF8&iwloc=&output=embed`;
 
   return (
     <section id="map-section" className="relative py-20 bg-[#0B1F3A] overflow-hidden">
@@ -37,7 +40,7 @@ export default function MapSection() {
               <div className="w-12 h-1 bg-[#D4AF37] mb-6" />
               
               <p className="text-gray-300 text-xs sm:text-sm leading-relaxed mb-6">
-                Our main consulting office is strategically located in the fast-growing Kamal Vihar smart city corridor. Walk in to inspect live survey maps, verify localized boundary registries, and participate in direct buyer-seller negotiations.
+                Our main consulting office is strategically located in the prestigious Currency Tower on VIP Road Corner. Walk in to inspect live survey maps, verify localized boundary registries, and participate in direct buyer-seller negotiations.
               </p>
 
               <div className="space-y-4">
@@ -46,7 +49,7 @@ export default function MapSection() {
                   <div>
                     <span className="text-[10px] text-gray-400 uppercase tracking-widest block font-mono">Address Address</span>
                     <span className="text-xs sm:text-sm text-white font-medium leading-relaxed">
-                      {BUSINESS_INFO.address}
+                      {config.address}
                     </span>
                   </div>
                 </div>
@@ -92,7 +95,7 @@ export default function MapSection() {
           <div className="lg:col-span-2 relative min-h-[300px] h-full lg:min-h-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
             {/* Embedded map object */}
             <iframe
-              title="Best Property Deals Location"
+              title="Simnani Estates Location"
               src={mapEmbedIframeSrc}
               className="w-full h-full min-h-[350px] lg:min-h-full border-0 filter grayscale invert contrast-[1.1] opacity-80"
               allowFullScreen={false}

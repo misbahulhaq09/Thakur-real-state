@@ -6,15 +6,15 @@
 import { Property, PropertyType, Review, Service } from './types';
 
 export const BUSINESS_INFO = {
-  name: 'BEST PROPERTY DEALS',
-  consultant: 'Thakur Rupendra Singh',
+  name: 'SIMNANI ESTATES',
+  consultant: 'Imran Ali',
   title: 'Founder & Principal Property Consultant',
-  phone: '+91 75999 99317',
-  phoneRaw: '+917599999317',
-  address: 'Kamal Vihar, Sector 5, Canal Road, Raipur, Chhattisgarh 492001',
+  phone: '+91 78698 29723',
+  phoneRaw: '+917869829723',
+  address: 'Shop No. 1080, First Floor, Beside House of Sansa, Currency Tower, VIP Road Corner, Raipur, Chhattisgarh, India',
   operatingArea: 'Raipur, Chhattisgarh',
   businessHours: 'Open Until 7:00 PM',
-  whatsappUrl: 'https://wa.me/917599999317?text=Hello%20Best%20Property%20Deals,%20I%20am%20interested%20in%20a%20property.',
+  whatsappUrl: 'https://wa.me/917869829723?text=Hello%20Simnani%20Estates,%20I%20am%20interested%20in%20a%20property.',
   tags: ['Real Estate in Raipur', 'Property Dealers in Raipur', 'Buy Property in Raipur', 'Sell Property in Raipur', 'Property Consultant in Raipur', 'Commercial Property Raipur', 'Residential Property Raipur']
 };
 
@@ -45,15 +45,15 @@ export const PROPERTIES: Property[] = [
   },
   {
     id: 'prop-2',
-    name: 'Kamal Vihar Elite Offices',
+    name: 'Currency Tower Elite Offices',
     type: PropertyType.COMMERCIAL,
-    location: 'Sector 5, Canal Road, Kamal Vihar, Raipur',
+    location: 'VIP Road Corner, Currency Tower, Raipur',
     price: '₹1.80 Cr',
     numericPrice: 18000000,
     area: '3,200 Sq.Ft.',
     featured: true,
     image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
-    description: 'A premium, grade-A corporate showroom and office space featuring a 40-foot wide frontage facing the busy main Canal Road. Excellent footfall and high-end glass elevation design, perfect for clinics, banks, or franchise outlets.',
+    description: 'A premium, grade-A corporate showroom and office space featuring a 40-foot wide frontage facing the busy VIP Road. Excellent footfall and high-end glass elevation design, perfect for clinics, banks, or franchise outlets.',
     features: ['Main Road Facing', '40ft Wide Frontage', 'Ample Customer Parking', 'Power Backup', 'Glass Facade Elevation', 'High Ceilings']
   },
   {
@@ -115,51 +115,27 @@ export const PROPERTIES: Property[] = [
 export const SERVICES: Service[] = [
   {
     id: 's-1',
-    title: 'Residential Properties',
-    description: 'Premium plots, independent luxury bungalows, 3/4 BHK grand villas, and spacious gated apartments tailored to modern requirements.',
+    title: 'Residential Projects',
+    description: 'Premium housing projects, independent luxury bungalows, grand villas, and gated communities with modern amenities across Raipur.',
     iconName: 'Home'
   },
   {
     id: 's-2',
-    title: 'Commercial Properties',
-    description: 'Sought-after high frontage showrooms, modern business offices, retail stores, and premium commercial malls along Central Raipur and Canal Road.',
+    title: 'Commercial Projects',
+    description: 'Grade-A corporate showrooms, retail complexes, modern business parks, and office spaces in Raipur\'s busiest commercial corridors.',
     iconName: 'Building'
   },
   {
     id: 's-3',
-    title: 'Agricultural Land',
-    description: 'Prime, fertile agricultural properties, farm plots, and tranquil farmhouse retreats across Dhamtari Road, Raipur-Bhilai highway and suburbs.',
-    iconName: 'Leaf'
+    title: 'Premium Plots',
+    description: 'Exquisite residential, commercial, and investment plots with clear titles and fast registration processing.',
+    iconName: 'Compass'
   },
   {
     id: 's-4',
-    title: 'Industrial Spaces',
-    description: 'Ample industrial plots, manufacturing yards, heavy-machinery workspace corridors, and plant locations in secure zoning limits.',
+    title: 'Industrial Land',
+    description: 'Logistically strategic industrial plots, manufacturing yards, and workshop layouts tailored for:\n• Light Industrial Land\n• Medium Industrial Land\n• Heavy Industrial Land\n• Special Industrial Land',
     iconName: 'Factory'
-  },
-  {
-    id: 's-5',
-    title: 'Warehouses',
-    description: 'PEB structured logistical storage solutions, customized cold storages, distribution hubs, and high-height warehouses across Raipur Ring Roads.',
-    iconName: 'Container'
-  },
-  {
-    id: 's-6',
-    title: 'Construction Assistance',
-    description: 'Comprehensive, reliable references and expert management for luxury home building, layout mappings, materials sourcing, and legal clearances.',
-    iconName: 'Hammer'
-  },
-  {
-    id: 's-7',
-    title: 'Investment Consultancy',
-    description: 'High-yield real estate asset allocations, market analytics reports, appreciation predictions, and safe long-term property portfolios in Chhattisgarh.',
-    iconName: 'BarChart'
-  },
-  {
-    id: 's-8',
-    title: 'Property Valuation',
-    description: 'Precise, objective valuation and market-rate analysis of properties based on localized parameters and municipal trends.',
-    iconName: 'DollarSign'
   }
 ];
 
@@ -188,7 +164,7 @@ export const REVIEWS: Review[] = [
     name: 'Ankit Agrawal',
     location: 'Raipur',
     rating: 5,
-    comment: 'Documentation aur deal process bahut smooth tha. Thakur Rupendra Singh ji himself supervised the final deed signing. Extremely trustworthy.',
+    comment: 'Documentation aur deal process bahut smooth tha. Imran Ali ji himself supervised the final deed signing. Extremely trustworthy.',
     date: '2026-05-29'
   },
   {
@@ -237,7 +213,7 @@ export const GALLERY_ITEMS = [
   {
     id: 'gal-5',
     category: 'Office Visits',
-    title: 'Client Discussion Lounge at Kamal Vihar',
+    title: 'Client Discussion Lounge at Currency Tower',
     image: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=600&q=80'
   },
   {
